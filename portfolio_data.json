@@ -1,0 +1,34 @@
+{
+  "profile": {
+    "name": "Nived Varma V M",
+    "role": "Full-Stack Developer & CSE Student",
+    "location": "Chennai & Kerala, India",
+    "bio": "Building interactive web applications, backend systems, and developer tools with clean engineering and modern interfaces.",
+    "skills": [
+      "Python",
+      "Flask",
+      "FastAPI",
+      "JavaScript",
+      "PostgreSQL",
+      "Git"
+    ]
+  },
+  "certifications": [
+    {
+      "id": "cert-1",
+      "title": "Cloud Computing & Backend Foundations",
+      "issuer": "Technical Training Program",
+      "year": "2026"
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "role": "Software & Full-Stack Builder",
+      "organization": "Academic & Hackathon Projects",
+      "period": "2025 - Present",
+      "summary": "Designed and implemented web apps, APIs, and interactive frontends."
+    }
+  ],
+  "messages": []
+}

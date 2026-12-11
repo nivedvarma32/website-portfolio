@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nived Varma VM — 3D Full-Stack & Cloud Portfolio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        cream: '#F5F1E8',
+                        olive: '#6B8E23',
+                        obsidian: '#0C1210',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <style>
+        :root {
+            --surface: #F5F1E8;
+            --surface-alt: #EBE5D8;
+            --ink: #0C1210;
+            --accent-olive: #6B8E23;
+            --accent-olive-bright: #87B031;
+            --accent-olive-deep: #526E19;
+            --glass-bg: rgba(245, 241, 232, 0.44);
+            --glass-bg-deep: rgba(245, 241, 232, 0.24);
+            --glass-border: rgba(245, 241, 232, 0.78);
+            --glass-sheen: rgba(135, 176, 49, 0.22);
+            --glass-caustic: rgba(255, 253, 247, 0.48);
+        }
+
+        html.dark {
+            --surface: #0C1210;
+            --surface-alt: #141C18;
+            --ink: #F5F1E8;
+            --glass-bg: rgba(18, 26, 22, 0.48);
+            --glass-bg-deep: rgba(10, 15, 13, 0.28);
+            --glass-border: rgba(165, 206, 73, 0.44);
+            --glass-sheen: rgba(107, 142, 35, 0.26);
+            --glass-caustic: rgba(185, 224, 92, 0.26);
+        }
+
+        html.dark {
+            --surface: #0C1210;
+            --surface-alt: #141C18;
+            --ink: #F5F1E8;
+            --glass-bg: rgba(16, 23, 19, 0.58);
+            --glass-bg-deep: rgba(12, 18, 16, 0.42);
+            --glass-border: rgba(135, 176, 49, 0.42);
+            --glass-sheen: rgba(135, 176, 49, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--surface);
+            color: var(--ink);
+        /* Frosted Liquid Glass Cards */
+        .liquid-glass {
+            position: relative;
+            background:
+                radial-gradient(circle at var(--gx, 25%) var(--gy, 15%), var(--glass-caustic), transparent 48%),
+                radial-gradient(circle at calc(100% - var(--gx, 25%)) calc(100% - var(--gy, 15%)), rgba(107, 142, 35, 0.22), transparent 56%),
+                linear-gradient(150deg, var(--glass-bg) 0%, var(--glass-bg-deep) 52%, var(--glass-sheen) 100%);
+            backdrop-filter: blur(34px) saturate(190%) contrast(1.08);
+            -webkit-backdrop-filter: blur(34px) saturate(190%) contrast(1.08);
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.72),
+                inset 0 -14px 28px rgba(107, 142, 35, 0.16),
+                0 24px 56px rgba(12, 18, 16, 0.16);
+            overflow: hidden;
+        }
+
+        html.dark .liquid-glass {
+            background:
+                radial-gradient(circle at var(--gx, 25%) var(--gy, 15%), var(--glass-caustic), transparent 46%),
+                radial-gradient(circle at calc(100% - var(--gx, 25%)) calc(100% - var(--gy, 15%)), rgba(107, 142, 35, 0.24), transparent 58%),
+                linear-gradient(150deg, var(--glass-bg) 0%, var(--glass-bg-deep) 52%, var(--glass-sheen) 100%);
+            box-shadow:
+                inset 0 2px 1.5px rgba(245, 241, 232, 0.28),
+                inset 0 -14px 30px rgba(107, 142, 35, 0.2),
+                0 26px 60px rgba(0, 0, 0, 0.52);
+        }
+
+        .liquid-glass::before {
+            content: "";
+            position: absolute;
+            top: -55%;
+            left: -25%;
+            width: 150%;
+            height: 95%;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.06) 55%, transparent 75%);
+            transform: rotate(-12deg);
+            pointer-events: none;
+        }
+
+        .liquid-glass::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(
+                120deg,
+                rgba(245, 241, 232, 0.42) 0%,
+                rgba(245, 241, 232, 0.08) 28%,
+                transparent 54%,
+                rgba(135, 176, 49, 0.18) 100%
+            );
+            pointer-events: none;
+        }
+
+        .iridescent-ring {
+            position: relative;
+        }
+        .iridescent-ring::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.2px;
+            background: linear-gradient(
+                135deg,
+                rgba(245, 241, 232, 0.85),
+                rgba(135, 176, 49, 0.72),
+                rgba(245, 241, 232, 0.22),
+                rgba(107, 142, 35, 0.65)
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* Kinetic Marquee */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 28s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* 3D Tilt Card Helper */
+        .tilt-card {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+
+        /* Full-screen 3D Canvas Layer */
+        #hero-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: auto;
+            cursor: grab;
+        }
+        #hero-canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Stage-Only Mode */
+        .stage-only-mode .stage-hideable {
+            opacity: 0.05 !important;
+            pointer-events: none !important;
+            filter: blur(4px);
+            transition: opacity 0.4s ease, filter 0.4s ease;
+        }
+        .stage-only-mode #stage-exit-pill {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            transform: translate(-50%, 0) !important;
+        }
+
+        /* Creative Floating Theme Capsule */
+        @keyframes themeFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(0.5deg); }
+        }
+        .floating-theme-capsule {
+            animation: themeFloat 5s ease-in-out infinite;
+            box-shadow:
+                0 20px 45px rgba(12, 18, 16, 0.25),
+                0 0 0 1px rgba(107, 142, 35, 0.4),
+                inset 0 1px 0 rgba(245, 241, 232, 0.4);
+        }
+        .floating-theme-capsule:hover {
+            animation-play-state: paused;
+        }
+        .theme-swatch-ring.active-swatch {
+            box-shadow: 0 0 0 2px #F5F1E8, 0 0 0 4px #6B8E23;
+            transform: scale(1.12);
+        }
+    </style>
+</head>
+<body class="selection:bg-[#6B8E23] selection:text-[#F5F1E8]">
+    <!-- Full-Viewport Interactive 3D World -->
+    <canvas id="hero-canvas" title="Drag to orbit the 3D scene"></canvas>
+
+    <!-- Ambient Liquid Cursor Glow -->
+    <div id="cursor-glow" class="fixed w-80 h-80 rounded-full pointer-events-none z-10 -translate-x-1/2 -translate-y-1/2 opacity-30 blur-3xl transition-opacity duration-300 hidden md:block"
+         style="background: radial-gradient(circle, rgba(107,142,35,0.45) 0%, rgba(107,142,35,0) 70%);"></div>
+
+    <!-- Floating Navigation Bar -->
+    <header class="stage-hideable fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-5xl rounded-full liquid-glass iridescent-ring px-4 sm:px-6 py-2.5 shadow-xl flex items-center justify-between gap-2">
+        <a href="#top" class="flex items-center gap-2.5 font-extrabold tracking-tight text-sm sm:text-base shrink-0">
+            <span class="w-8 h-8 rounded-full bg-[#6B8E23] text-[#F5F1E8] flex items-center justify-center font-mono text-xs font-bold shadow">
+                NV
+            </span>
+            <span>Nived Varma<span class="text-[#6B8E23] dark:text-[#A5CE49]">.in</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-xs font-semibold tracking-wide">
+            <a href="#experience" class="hover:text-[#6B8E23] dark:hover:text-[#A5CE49] transition-colors">Experience</a>
+            <a href="#academics" class="hover:text-[#6B8E23] dark:hover:text-[#A5CE49] transition-colors">Academics</a>
+            <a href="#credentials" class="hover:text-[#6B8E23] dark:hover:text-[#A5CE49] transition-colors">Certifications</a>
+            <a href="#contact" class="hover:text-[#6B8E23] dark:hover:text-[#A5CE49] transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+            <span id="live-ist-clock" class="hidden lg:inline-block font-mono text-[11px] px-3 py-1 rounded-full bg-[#6B8E23]/15 border border-[#6B8E23]/30">
+                IST --:--:--
+            </span>
+            <button id="camera-cycle-btn" class="px-3 py-1.5 rounded-full bg-[#0C1210] dark:bg-[#F5F1E8] text-[#F5F1E8] dark:text-[#0C1210] text-xs font-bold flex items-center gap-1.5 hover:scale-[1.02] transition-transform" title="Cycle 3D Camera Angle">
+                <i class="fa-solid fa-video text-[#A5CE49] dark:text-[#6B8E23]"></i>
+                <span id="camera-label">CAM-01</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="top" class="relative z-10 pt-24 sm:pt-28 pb-28 pointer-events-none">
+        <!-- Hero Section -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Hero Left Editorial Card -->
+                <div class="stage-hideable lg:col-span-7 rounded-[2.2rem] liquid-glass iridescent-ring p-6 sm:p-10 shadow-2xl pointer-events-auto">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold bg-[#6B8E23]/20 text-[#526E19] dark:text-[#CBE885] border border-[#6B8E23]/40">
+                            <span class="w-2 h-2 rounded-full bg-[#6B8E23] animate-ping"></span>
+                            Cannanore, Kerala • Aspiring Full-Stack Dev
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#0C1210] text-[#F5F1E8]">
+                            B.Tech CSE • SRMIST
+                        </span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.03] mb-4">
+                        Nived Varma
+                        <span class="block font-serif italic font-normal text-[#6B8E23] dark:text-[#A5CE49] text-4xl sm:text-6xl mt-1">
+                            Full-Stack, AI &amp; Database Builder.
+                        </span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base leading-relaxed opacity-85 mb-7 max-w-2xl">
+                        Computer Science Engineering student at SRM Institute of Science and Technology, Ramapuram (August 2024 – Present) &amp; aspiring full-stack developer from Cannanore, Kerala. Focused on Full-Stack Development, Artificial Intelligence (AI), Database Administration, MongoDB Vector Search, and cloud internship experience at Skillentrix Technologies.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button id="pulse-3d-btn" class="px-5 py-3 rounded-full bg-[#6B8E23] hover:bg-[#526E19] text-[#F5F1E8] text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2 transition-all active:scale-95 pointer-events-auto">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Trigger 3D Shockwave</span>
+                        </button>
+                        <button id="toggle-stage-btn" class="px-5 py-3 rounded-full bg-[#0C1210] dark:bg-[#F5F1E8] text-[#F5F1E8] dark:text-[#0C1210] text-xs sm:text-sm font-bold flex items-center gap-2 hover:opacity-90 transition-all pointer-events-auto">
+                            <i class="fa-solid fa-cube"></i>
+                            <span>Isolate 3D Stage</span>
+                        </button>
+                        <a href="#contact" class="px-5 py-3 rounded-full border border-[#6B8E23]/50 bg-[#F5F1E8]/60 dark:bg-[#0C1210]/60 text-xs sm:text-sm font-bold hover:bg-[#6B8E23]/15 transition-colors pointer-events-auto">
+                            Get in Touch
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right 3D Telemetry & Quick Profile Card -->
+                <div class="stage-hideable lg:col-span-5 rounded-[2.2rem] liquid-glass iridescent-ring p-6 sm:p-8 shadow-2xl pointer-events-auto space-y-5">
+                    <div class="flex items-center justify-between border-b border-[#6B8E23]/20 pb-4">
+                        <div>
+                            <p class="font-mono text-[11px] uppercase tracking-widest opacity-65">Spatial Core Status</p>
+                            <h2 class="text-xl font-extrabold mt-0.5">Monolith &amp; Gyro Array</h2>
+                        </div>
+                        <span class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-[#6B8E23] text-[#F5F1E8]">
+                            LIVE 3D
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-4 rounded-2xl bg-[#0C1210] text-[#F5F1E8] border border-[#6B8E23]/30">
+                            <p class="text-[11px] font-mono text-[#A5CE49]">SRMIST RAMAPURAM</p>
+                            <p class="text-xl font-extrabold mt-1">Aug 2024 –</p>
+                            <p class="text-[11px] opacity-70 mt-1">B.Tech Computer Eng.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#6B8E23]/15 border border-[#6B8E23]/35">
+                            <p class="text-[11px] font-mono opacity-75">INTERNSHIP</p>
+                            <p class="text-lg font-extrabold mt-1 leading-snug">Skillentrix</p>
+                            <p class="text-[11px] opacity-75 mt-1">May–Aug 2026 • BLR</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-[#F5F1E8]/70 dark:bg-[#0C1210]/70 border border-[#6B8E23]/25">
+                        <div class="flex items-center justify-between text-xs font-mono mb-2">
+                            <span>Top Skills Highlight</span>
+                            <span id="orbit-readout" class="text-[#6B8E23] dark:text-[#A5CE49] font-bold">ROT 0°</span>
+                        </div>
+                        <p class="text-xs opacity-80 leading-relaxed">
+                            Database Administration • Artificial Intelligence (AI) • Full-Stack Development • MongoDB Vector Search &amp; MongoDB Basics.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kinetic Marquee Ticker -->
+        <div class="stage-hideable w-full overflow-hidden border-y border-[#6B8E23]/30 bg-[#0C1210] text-[#F5F1E8] py-3 mb-16 pointer-events-auto">
+            <div class="marquee-track font-mono text-xs uppercase tracking-widest gap-8">
+                <span>✦ NIVED VARMA</span>
+                <span class="text-[#A5CE49]">✦ FULL-STACK DEVELOPMENT</span>
+                <span>✦ ARTIFICIAL INTELLIGENCE (AI)</span>
+                <span class="text-[#A5CE49]">✦ DATABASE ADMINISTRATION</span>
+                <span>✦ MONGODB VECTOR SEARCH</span>
+                <span class="text-[#A5CE49]">✦ MONGODB BASICS FOR STUDENTS</span>
+                <span>✦ SKILLENTRIX TECHNOLOGIES</span>
+                <span>✦ NIVED VARMA</span>
+                <span class="text-[#A5CE49]">✦ FULL-STACK DEVELOPMENT</span>
+                <span>✦ ARTIFICIAL INTELLIGENCE (AI)</span>
+                <span class="text-[#A5CE49]">✦ DATABASE ADMINISTRATION</span>
+                <span>✦ MONGODB VECTOR SEARCH</span>
+                <span class="text-[#A5CE49]">✦ MONGODB BASICS FOR STUDENTS</span>
+                <span>✦ SKILLENTRIX TECHNOLOGIES</span>
+            </div>
+        </div>
+
+        <!-- Experience & Highlights Bento Grid -->
+        <section id="experience" class="stage-hideable max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-[#6B8E23] dark:text-[#A5CE49] font-bold">01 / Experience &amp; Builds</p>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mt-1">
+                        Practical Engineering <span class="font-serif italic font-normal text-[#6B8E23] dark:text-[#A5CE49]">Showcase</span>
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm opacity-75 max-w-md">
+                    Click any card to open a detailed dossier modal with architecture notes, tools, and key takeaways.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- Internship Card -->
+                <article data-dossier="skillentrix" class="dossier-trigger tilt-card md:col-span-7 rounded-[2rem] liquid-glass iridescent-ring p-6 sm:p-8 shadow-xl cursor-pointer pointer-events-auto flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-[#6B8E23] text-[#F5F1E8]">
+                                Intern • 4 Months
+                            </span>
+                            <span class="font-mono text-xs opacity-75">May 2026 – August 2026 • Bengaluru, Karnataka</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mb-2">Skillentrix Technologies</h3>
+                        <p class="text-sm opacity-85 leading-relaxed mb-5">
+                            Completed a 4-month internship at Skillentrix Technologies in Bengaluru, Karnataka, building practical engineering experience alongside Computer Science studies at SRMIST.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#6B8E23]/20">
+                        <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+                            <span class="px-2.5 py-1 rounded-full bg-[#6B8E23]/15 border border-[#6B8E23]/30">Full-Stack</span>
+                            <span class="px-2.5 py-1 rounded-full bg-[#6B8E23]/15 border border-[#6B8E23]/30">AI Workflows</span>
+                            <span class="px-2.5 py-1 rounded-full bg-[#6B8E23]/15 border border-[#6B8E23]/30">Databases</span>
+                        </div>
+                        <span class="text-xs font-bold text-[#6B8E23] dark:text-[#A5CE49] flex items-center gap-1">
+                            Inspect <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- AI & Vector Search Card -->
+                <article data-dossier="ai-rag" class="dossier-trigger tilt-card md:col-span-5 rounded-[2rem] bg-[#0C1210] text-[#F5F1E8] border border-[#6B8E23]/40 p-6 sm:p-8 shadow-xl cursor-pointer pointer-events-auto flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-[#6B8E23]/25 text-[#CBE885] border border-[#6B8E23]/40">
+                                Artificial Intelligence (AI)
+                            </span>
+                            <i class="fa-solid fa-sparkles text-[#A5CE49] text-lg"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-2">MongoDB Vector Search &amp; AI</h3>
+                        <p class="text-sm text-[#F5F1E8]/80 leading-relaxed mb-5">
+                            Certified in Building AI-Powered Search with MongoDB Vector Search and MongoDB Basics for Students, applying semantic search and AI concepts to modern applications.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-[#F5F1E8]/15 text-xs font-mono">
+                        <span class="text-[#A5CE49]">Vector Search • MongoDB • AI</span>
+                        <span class="underline">Case Notes →</span>
+                    </div>
+                </article>
+
+                <!-- Full-Stack & Database Administration Card -->
+                <article data-dossier="fullstack-db" class="dossier-trigger tilt-card md:col-span-6 rounded-[2rem] liquid-glass iridescent-ring p-6 sm:p-8 shadow-xl cursor-pointer pointer-events-auto">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs uppercase tracking-wider text-[#6B8E23] dark:text-[#A5CE49] font-bold">
+                            Full-Stack &amp; Database Administration
+                        </span>
+                        <i class="fa-solid fa-database opacity-70"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold mb-2">Database Administration &amp; Web Engineering</h3>
+                    <p class="text-sm opacity-85 leading-relaxed mb-4">
+                        Core focus on Database Administration and Full-Stack Development, pairing structured data management with responsive application development.
+                    </p>
+                    <span class="text-xs font-bold text-[#6B8E23] dark:text-[#A5CE49]">View Technical Breakdown →</span>
+                </article>
+
+                <!-- SRMIST Academic Experience Card -->
+                <article data-dossier="iot-systems" class="dossier-trigger tilt-card md:col-span-6 rounded-[2rem] liquid-glass iridescent-ring p-6 sm:p-8 shadow-xl cursor-pointer pointer-events-auto">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs uppercase tracking-wider text-[#6B8E23] dark:text-[#A5CE49] font-bold">
+                            SRMIST Ramapuram • Aug 2024 – Present
+                        </span>
+                        <i class="fa-solid fa-graduation-cap opacity-70"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold mb-2">B.Tech Computer Engineering Journey</h3>
+                    <p class="text-sm opacity-85 leading-relaxed mb-4">
+                        Studying Computer Engineering at SRM Institute of Science and Technology, Ramapuram, Chennai (August 2024 – Present, 2 years 5 months).
+                    </p>
+                    <span class="text-xs font-bold text-[#6B8E23] dark:text-[#A5CE49]">View Details →</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Education & Core Focus -->
+        <section id="academics" class="stage-hideable max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+            <div class="rounded-[2.2rem] liquid-glass iridescent-ring p-6 sm:p-10 shadow-2xl pointer-events-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-widest text-[#6B8E23] dark:text-[#A5CE49] font-bold">02 / Education</p>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">
+                            Bachelor of Technology, Computer Engineering
+                        </h2>
+                        <p class="text-sm opacity-80 mt-1">
+                            SRM Institute of Science and Technology, Ramapuram, Chennai • <span class="font-mono font-semibold">August 2024 – Present (Cohort Aug 2026)</span>
+                        </p>
+                    </div>
+                    <div class="px-5 py-3 rounded-2xl bg-[#0C1210] text-[#F5F1E8] border border-[#6B8E23]/40 text-right">
+                        <div class="text-[11px] font-mono text-[#A5CE49]">TENURE</div>
+                        <div class="text-2xl font-extrabold">2 yrs 5 mos</div>
+                    </div>
+                </div>
+
+                <!-- Top Skills & Milestones -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-[#F5F1E8]/75 dark:bg-[#0C1210]/75 border border-[#6B8E23]/25">
+                        <div class="text-xs font-mono text-[#6B8E23] dark:text-[#A5CE49] font-bold mb-1">TOP SKILL 01</div>
+                        <div class="text-base font-extrabold mb-1">Database Administration</div>
+                        <p class="text-xs opacity-75">Structured data organization, queries, and MongoDB database workflows.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-[#F5F1E8]/75 dark:bg-[#0C1210]/75 border border-[#6B8E23]/25">
+                        <div class="text-xs font-mono text-[#6B8E23] dark:text-[#A5CE49] font-bold mb-1">TOP SKILL 02</div>
+                        <div class="text-base font-extrabold mb-1">Artificial Intelligence (AI)</div>
+                        <p class="text-xs opacity-75">AI-powered vector search applications and intelligent data retrieval.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-[#F5F1E8]/75 dark:bg-[#0C1210]/75 border border-[#6B8E23]/25">
+                        <div class="text-xs font-mono text-[#6B8E23] dark:text-[#A5CE49] font-bold mb-1">TOP SKILL 03</div>
+                        <div class="text-base font-extrabold mb-1">Full-Stack Development</div>
+                        <p class="text-xs opacity-75">End-to-end application building across frontend, backend, and data layers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications & Profiles -->
+        <section id="credentials" class="stage-hideable max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Certifications List -->
+                <div class="lg:col-span-7 rounded-[2.2rem] liquid-glass iridescent-ring p-6 sm:p-8 shadow-2xl pointer-events-auto">
+                    <p class="font-mono text-xs uppercase tracking-widest text-[#6B8E23] dark:text-[#A5CE49] font-bold">05 / Verified Credentials</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-5">Certifications</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="p-4 rounded-2xl bg-[#F5F1E8]/80 dark:bg-[#0C1210]/80 border border-[#6B8E23]/25">
+                            <div class="font-mono text-[11px] text-[#6B8E23] dark:text-[#A5CE49]">NPTEL (IIT KHARAGPUR) • 2025</div>
+                            <div class="font-bold mt-0.5">Introduction to Internet of Things (Elite)</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#F5F1E8]/80 dark:bg-[#0C1210]/80 border border-[#6B8E23]/25">
+                            <div class="font-mono text-[11px] text-[#6B8E23] dark:text-[#A5CE49]">META (COURSERA) • 2025</div>
+                            <div class="font-bold mt-0.5">Database Structures and Management with MySQL</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#F5F1E8]/80 dark:bg-[#0C1210]/80 border border-[#6B8E23]/25">
+                            <div class="font-mono text-[11px] text-[#6B8E23] dark:text-[#A5CE49]">ANTHROPIC • 2026</div>
+                            <div class="font-bold mt-0.5">Building with the Claude API</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#F5F1E8]/80 dark:bg-[#0C1210]/80 border border-[#6B8E23]/25">
+                            <div class="font-mono text-[11px] text-[#6B8E23] dark:text-[#A5CE49]">ANTHROPIC • 2026</div>
+                            <div class="font-bold mt-0.5">Claude Code in Action</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#F5F1E8]/80 dark:bg-[#0C1210]/80 border border-[#6B8E23]/25">
+                            <div class="font-mono text-[11px] text-[#6B8E23] dark:text-[#A5CE49]">MONGODB • 2026</div>
+                            <div class="font-bold mt-0.5">AI and Innovation: How MongoDB Enables a Resilient AI Strategy</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#F5F1E8]/80 dark:bg-[#0C1210]/80 border border-[#6B8E23]/25">
+                            <div class="font-mono text-[11px] text-[#6B8E23] dark:text-[#A5CE49]">MONGODB • 2026</div>
+                            <div class="font-bold mt-0.5">Building RAG Apps Using MongoDB</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#F5F1E8]/80 dark:bg-[#0C1210]/80 border border-[#6B8E23]/25">
+                            <div class="font-mono text-[11px] text-[#6B8E23] dark:text-[#A5CE49]">MONGODB • 2026</div>
+                            <div class="font-bold mt-0.5">Building AI-Powered Search with MongoDB Vector Search</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#F5F1E8]/80 dark:bg-[#0C1210]/80 border border-[#6B8E23]/25">
+                            <div class="font-mono text-[11px] text-[#6B8E23] dark:text-[#A5CE49]">MONGODB • 2026</div>
+                            <div class="font-bold mt-0.5">Building AI Agents with MongoDB</div>
+                        </div>
+                        <div class="sm:col-span-2 p-4 rounded-2xl bg-[#F5F1E8]/80 dark:bg-[#0C1210]/80 border border-[#6B8E23]/25">
+                            <div class="font-mono text-[11px] text-[#6B8E23] dark:text-[#A5CE49]">MONGODB</div>
+                            <div class="font-bold mt-0.5">MongoDB Basics for Students</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profiles & Quick Links -->
+                <div class="lg:col-span-5 rounded-[2.2rem] bg-[#0C1210] text-[#F5F1E8] border border-[#6B8E23]/40 p-6 sm:p-8 shadow-2xl pointer-events-auto flex flex-col justify-between">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-widest text-[#A5CE49] font-bold">Location &amp; Profiles</p>
+                        <h3 class="text-2xl font-extrabold mt-1 mb-4">Cannanore, Kerala</h3>
+                        <p class="text-xs sm:text-sm text-[#F5F1E8]/80 leading-relaxed mb-4">
+                            Vadakke Madam, Mandur (PO), Kannur (dist), Kerala, 670501
+                        </p>
+                        <ul class="space-y-2 text-xs font-mono">
+                            <li class="flex items-center justify-between py-1.5 border-b border-[#F5F1E8]/10">
+                                <span class="opacity-70">Portfolio / GitHub</span>
+                                <a href="https://github.com/nivedvarma32" target="_blank" rel="noopener noreferrer" class="text-[#A5CE49] hover:underline">github.com/nivedvarma32</a>
+                            </li>
+                            <li class="flex items-center justify-between py-1.5 border-b border-[#F5F1E8]/10">
+                                <span class="opacity-70">LinkedIn</span>
+                                <a href="https://www.linkedin.com/in/nived-varma-b42204323" target="_blank" rel="noopener noreferrer" class="text-[#A5CE49] hover:underline">nived-varma-b42204323</a>
+                            </li>
+                            <li class="flex items-center justify-between py-1.5">
+                                <span class="opacity-70">Personal (X)</span>
+                                <a href="https://x.com/NivedVarma74859" target="_blank" rel="noopener noreferrer" class="text-[#A5CE49] hover:underline">x.com/NivedVarma74859</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-[#F5F1E8]/15 flex items-center gap-3">
+                        <a href="https://github.com/nivedvarma32" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-[#6B8E23] text-[#F5F1E8] text-xs font-bold text-center hover:brightness-110 transition">
+                            <i class="fa-brands fa-github mr-1"></i> GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/nived-varma-b42204323" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-[#F5F1E8]/10 text-[#F5F1E8] border border-[#6B8E23]/40 text-xs font-bold text-center hover:bg-[#6B8E23]/20 transition">
+                            <i class="fa-brands fa-linkedin mr-1"></i> LinkedIn
+                        </a>
+                        <a href="https://x.com/NivedVarma74859" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-[#F5F1E8]/10 text-[#F5F1E8] border border-[#6B8E23]/40 text-xs font-bold text-center hover:bg-[#6B8E23]/20 transition" title="X Personal Profile">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="stage-hideable max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[2.2rem] liquid-glass iridescent-ring p-6 sm:p-10 shadow-2xl pointer-events-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-[#6B8E23] dark:text-[#A5CE49] font-bold">06 / Connect</p>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Nived Varma</h2>
+                    <p class="text-sm opacity-80 mt-1">
+                        Vadakke Madam, Mandur (PO), Kannur (dist), Kerala, 670501
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="copy-email-btn" class="px-4 py-3 rounded-2xl bg-[#0C1210] text-[#F5F1E8] text-xs font-mono hover:bg-[#6B8E23] transition-colors flex items-center gap-2">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>n1vedv1729@gmail.com</span>
+                    </button>
+                    <button id="copy-phone-btn" class="px-4 py-3 rounded-2xl bg-[#6B8E23] text-[#F5F1E8] text-xs font-mono hover:bg-[#526E19] transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>9656391126</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Dossier Modal -->
+    <div id="dossier-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0C1210]/70 backdrop-blur-md">
+        <div class="w-full max-w-xl rounded-[2rem] liquid-glass iridescent-ring p-6 sm:p-8 shadow-2xl relative">
+            <button id="close-dossier-btn" class="w-9 h-9 rounded-full bg-[#0C1210] text-[#F5F1E8] flex items-center justify-center absolute top-5 right-5 hover:bg-[#6B8E23] transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="dossier-badge" class="inline-block px-3 py-1 rounded-full font-mono text-xs font-bold bg-[#6B8E23] text-[#F5F1E8] mb-3"></span>
+            <h3 id="dossier-title" class="text-2xl sm:text-3xl font-extrabold mb-3"></h3>
+            <p id="dossier-summary" class="text-sm opacity-85 leading-relaxed mb-4"></p>
+            <ul id="dossier-points" class="space-y-2 text-xs sm:text-sm list-disc pl-5 opacity-90"></ul>
+        </div>
+    </div>
+
+    <!-- Floating Stage-Only Exit Control -->
+    <button id="stage-exit-pill" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-12 opacity-0 pointer-events-none z-50 px-5 py-2.5 rounded-full bg-[#0C1210]/95 text-[#F5F1E8] border border-[#6B8E23]/60 text-xs font-bold tracking-wide backdrop-blur-xl shadow-2xl transition-all duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-eye text-[#A5CE49]"></i>
+        <span>Exit 3D Stage Mode</span>
+    </button>
+
+    <!-- Creative Floating Theme Capsule & Studio Popover -->
+    <div id="floating-theme-dock" class="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-50 flex flex-col items-end gap-3 pointer-events-auto">
+        <!-- Expandable Theme Studio Popover -->
+        <div id="theme-studio-popover" class="hidden w-[295px] sm:w-[325px] rounded-[1.8rem] liquid-glass iridescent-ring p-5 shadow-2xl origin-bottom-right transition-all duration-200">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#6B8E23] animate-pulse"></span>
+                    <span class="text-[11px] font-mono uppercase tracking-widest opacity-80">Floating Theme Studio</span>
+                </div>
+                <button id="close-theme-studio-btn" class="w-7 h-7 rounded-full bg-[#0C1210]/10 dark:bg-[#F5F1E8]/10 flex items-center justify-center text-xs hover:bg-[#6B8E23] hover:text-[#F5F1E8] transition-colors" aria-label="Close Theme Studio">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="text-xs opacity-80 mb-3.5">
+                Customize warm cream, <span class="font-mono font-semibold text-[#6B8E23] dark:text-[#A5CE49]">#6B8E23</span> olive drab, and black across UI &amp; 3D lights.
+            </p>
+
+            <!-- Curated Theme Presets -->
+            <div class="grid grid-cols-3 gap-2 mb-4">
+                <button data-theme-preset="cream-olive" class="theme-preset-btn p-2.5 rounded-2xl border border-[#6B8E23]/40 bg-[#F5F1E8] text-[#0C1210] text-left transition-all hover:scale-[1.02]">
+                    <div class="flex items-center gap-1 mb-1.5">
+                        <span class="w-3 h-3 rounded-full bg-[#F5F1E8] border border-[#0C1210]/30"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#6B8E23]"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#0C1210]"></span>
+                    </div>
+                    <div class="text-[10px] font-bold leading-tight">Cream &amp; Olive</div>
+                </button>
+
+                <button data-theme-preset="olive-noir" class="theme-preset-btn p-2.5 rounded-2xl border border-[#6B8E23]/40 bg-[#0C1210] text-[#F5F1E8] text-left transition-all hover:scale-[1.02]">
+                    <div class="flex items-center gap-1 mb-1.5">
+                        <span class="w-3 h-3 rounded-full bg-[#0C1210] border border-[#F5F1E8]/30"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#6B8E23]"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#F5F1E8]"></span>
+                    </div>
+                    <div class="text-[10px] font-bold leading-tight">Obsidian Olive</div>
+                </button>
+
+                <button data-theme-preset="botanical-moss" class="theme-preset-btn p-2.5 rounded-2xl border border-[#6B8E23]/40 bg-[#EAEAD8] text-[#0C1210] text-left transition-all hover:scale-[1.02]">
+                    <div class="flex items-center gap-1 mb-1.5">
+                        <span class="w-3 h-3 rounded-full bg-[#EAEAD8] border border-[#0C1210]/30"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#55721A]"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#151A12]"></span>
+                    </div>
+                    <div class="text-[10px] font-bold leading-tight">Moss Cream</div>
+                </button>
+            </div>
+
+            <!-- Accent Swatches & Custom Color Pickers -->
+            <div class="space-y-3 pt-3 border-t border-[#6B8E23]/20">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-mono uppercase tracking-wider opacity-75">Olive Accent</span>
+                    <div class="flex items-center gap-2">
+                        <button data-accent="#6B8E23" class="theme-swatch-ring active-swatch w-5 h-5 rounded-full bg-[#6B8E23] transition-transform" title="#6B8E23 Olive Drab"></button>
+                        <button data-accent="#7FA62E" class="theme-swatch-ring w-5 h-5 rounded-full bg-[#7FA62E] transition-transform" title="#7FA62E Bright Olive"></button>
+                        <button data-accent="#526E19" class="theme-swatch-ring w-5 h-5 rounded-full bg-[#526E19] transition-transform" title="#526E19 Deep Moss"></button>
+                        <label class="relative w-6 h-6 rounded-full overflow-hidden border border-[#6B8E23]/50 cursor-pointer flex items-center justify-center bg-[#0C1210]/10 dark:bg-[#F5F1E8]/10" title="Custom Accent Color">
+                            <i class="fa-solid fa-eyedropper text-[10px]"></i>
+                            <input id="custom-accent-picker" type="color" value="#6B8E23" class="sr-only" />
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-mono uppercase tracking-wider opacity-75">Surface Base</span>
+                    <div class="flex items-center gap-2">
+                        <button data-surface="#F5F1E8" data-dark="false" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#F5F1E8] text-[#0C1210] border border-[#0C1210]/20 hover:border-[#6B8E23]">Cream</button>
+                        <button data-surface="#0C1210" data-dark="true" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#0C1210] text-[#F5F1E8] border border-[#6B8E23]/40 hover:border-[#A5CE49]">Black</button>
+                        <label class="relative w-6 h-6 rounded-full overflow-hidden border border-[#6B8E23]/50 cursor-pointer flex items-center justify-center bg-[#0C1210]/10 dark:bg-[#F5F1E8]/10" title="Custom Surface Color">
+                            <i class="fa-solid fa-palette text-[10px]"></i>
+                            <input id="custom-surface-picker" type="color" value="#F5F1E8" class="sr-only" />
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Theme Capsule Pill -->
+        <div id="floating-theme-pill" class="floating-theme-capsule flex items-center gap-1.5 px-2.5 py-2 rounded-full bg-[#0C1210]/90 text-[#F5F1E8] border border-[#6B8E23]/50 backdrop-blur-xl transition-transform duration-150">
+            <button id="open-theme-studio-btn" class="flex items-center gap-2 px-2.5 py-1 rounded-full hover:bg-[#6B8E23]/25 transition-colors" title="Open Floating Theme Studio">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#6B8E23] ring-2 ring-[#F5F1E8]/70"></span>
+                <span class="text-xs font-bold tracking-tight">Theme</span>
+                <span id="floating-theme-badge" class="hidden sm:inline-block text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#6B8E23]/30 text-[#CBE885]">#6B8E23</span>
+            </button>
+            <button id="quick-cycle-theme-btn" class="w-8 h-8 rounded-full bg-[#6B8E23] hover:brightness-110 active:scale-95 text-[#F5F1E8] flex items-center justify-center transition-all" title="Cycle Cream / Olive / Black Theme">
+                <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-banner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#0C1210] text-[#F5F1E8] border border-[#6B8E23]/60 text-xs font-mono shadow-2xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        let heroMaterials = [];
+        let shockwaveEnergy = 0;
+
+        function triggerToast(message) {
+            const toast = document.getElementById('toast-banner');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2400);
+        }
+
+        function startLiveClock() {
+            const clockEl = document.getElementById('live-ist-clock');
+            function tick() {
+                if (!clockEl) return;
+                const now = new Date();
+                const istString = now.toLocaleTimeString('en-IN', {
+                    timeZone: 'Asia/Kolkata',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false,
+                });
+                clockEl.textContent = `IST ${istString}`;
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        function initCursorGlow() {
+            const glow = document.getElementById('cursor-glow');
+            if (!glow) return;
+            window.addEventListener('mousemove', (e) => {
+                glow.style.left = `${e.clientX}px`;
+                glow.style.top = `${e.clientY}px`;
+            });
+        }
+
+        function initHeroSculpture() {
+            const canvas = document.getElementById('hero-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            let scene, camera, renderer, monolith, innerCore, ring1, ring2, ring3, satellites = [], particles;
+            let isDragging = false;
+            let prevX = 0, prevY = 0;
+            let targetRotX = 0.25, targetRotY = 0.4;
+            let currentRotX = 0.25, currentRotY = 0.4;
+            let cameraIndex = 0;
+
+            const cameraPresets = [
+                { code: 'CAM-01', pos: [0, 1.2, 8.5] },
+                { code: 'CAM-02', pos: [5.5, 2.5, 6.2] },
+                { code: 'CAM-03', pos: [-5.2, -1.2, 7.0] },
+                { code: 'CAM-04', pos: [0, 5.2, 6.8] },
+            ];
+
+            try {
+                scene = new THREE.Scene();
+                camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+                camera.position.set(...cameraPresets[0].pos);
+
+                renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                const ambient = new THREE.AmbientLight(0xF5F1E8, 0.7);
+                scene.add(ambient);
+
+                const keyLight = new THREE.DirectionalLight(0x87B031, 1.6);
+                keyLight.position.set(5, 7, 6);
+                scene.add(keyLight);
+
+                const rimLight = new THREE.PointLight(0x6B8E23, 2.2, 20);
+                rimLight.position.set(-5, -3, 4);
+                scene.add(rimLight);
+
+                // Central Monolith & Core
+                const monoGeo = new THREE.IcosahedronGeometry(1.45, 1);
+                const monoMat = new THREE.MeshStandardMaterial({
+                    color: 0x6B8E23,
+                    wireframe: true,
+                    emissive: 0x526E19,
+                    emissiveIntensity: 0.25,
+                });
+                monolith = new THREE.Mesh(monoGeo, monoMat);
+                scene.add(monolith);
+
+                const coreGeo = new THREE.OctahedronGeometry(0.75, 0);
+                const coreMat = new THREE.MeshStandardMaterial({
+                    color: 0x0C1210,
+                    roughness: 0.25,
+                    metalness: 0.75,
+                    emissive: 0x6B8E23,
+                    emissiveIntensity: 0.15,
+                });
+                innerCore = new THREE.Mesh(coreGeo, coreMat);
+                scene.add(innerCore);
+
+                heroMaterials = [monoMat, coreMat];
+
+                // Gyroscopic Rings
+                const ringMat1 = new THREE.MeshBasicMaterial({ color: 0x6B8E23, wireframe: true, transparent: true, opacity: 0.45 });
+                ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.03, 12, 64), ringMat1);
+                ring1.rotation.x = Math.PI / 3;
+                scene.add(ring1);
+
+                const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x87B031, wireframe: true, transparent: true, opacity: 0.35 });
+                ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.025, 12, 64), ringMat2);
+                ring2.rotation.y = Math.PI / 4;
+                scene.add(ring2);
+
+                const ringMat3 = new THREE.MeshBasicMaterial({ color: 0x526E19, wireframe: true, transparent: true, opacity: 0.3 });
+                ring3 = new THREE.Mesh(new THREE.TorusGeometry(3.45, 0.02, 12, 64), ringMat3);
+                ring3.rotation.set(Math.PI / 5, Math.PI / 6, 0);
+                scene.add(ring3);
+
+                heroMaterials.push(ringMat1, ringMat2, ringMat3);
+
+                // Orbiting Satellites
+                const satGeo = new THREE.TetrahedronGeometry(0.24, 0);
+                const satMat = new THREE.MeshStandardMaterial({ color: 0x6B8E23, roughness: 0.35, metalness: 0.5 });
+                heroMaterials.push(satMat);
+
+                for (let i = 0; i < 6; i++) {
+                    const sat = new THREE.Mesh(satGeo, satMat);
+                    const angle = (i / 6) * Math.PI * 2;
+                    sat.userData = { angle, radius: 2.3 + (i % 2) * 0.7, speed: 0.008 + (i % 3) * 0.003, yOffset: (i - 2.5) * 0.35 };
+                    scene.add(sat);
+                    satellites.push(sat);
+                }
+
+                // Ambient Particles
+                const pCount = 240;
+                const pPositions = new Float32Array(pCount * 3);
+                for (let i = 0; i < pCount * 3; i += 3) {
+                    pPositions[i] = (Math.random() - 0.5) * 24;
+                    pPositions[i + 1] = (Math.random() - 0.5) * 24;
+                    pPositions[i + 2] = (Math.random() - 0.5) * 24;
+                }
+                const pGeo = new THREE.BufferGeometry();
+                pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+                const pMat = new THREE.PointsMaterial({ color: 0x6B8E23, size: 0.07, transparent: true, opacity: 0.65 });
+                particles = new THREE.Points(pGeo, pMat);
+                scene.add(particles);
+
+                // Drag Interaction
+                canvas.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    prevX = e.clientX;
+                    prevY = e.clientY;
+                });
+                window.addEventListener('mouseup', () => { isDragging = false; });
+                window.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    targetRotY += (e.clientX - prevX) * 0.007;
+                    targetRotX += (e.clientY - prevY) * 0.007;
+                    prevX = e.clientX;
+                    prevY = e.clientY;
+                });
+
+                // Camera Cycle Button
+                const camBtn = document.getElementById('camera-cycle-btn');
+                const camLabel = document.getElementById('camera-label');
+                camBtn?.addEventListener('click', () => {
+                    cameraIndex = (cameraIndex + 1) % cameraPresets.length;
+                    const preset = cameraPresets[cameraIndex];
+                    camera.position.set(...preset.pos);
+                    if (camLabel) camLabel.textContent = preset.code;
+                    triggerToast(`3D Camera: ${preset.code}`);
+                });
+
+                // Shockwave Button
+                const pulseBtn = document.getElementById('pulse-3d-btn');
+                pulseBtn?.addEventListener('click', () => {
+                    shockwaveEnergy = 1.0;
+                    triggerToast('3D Shockwave Impulse Triggered');
+                });
+
+                window.addEventListener('resize', () => {
+                    if (!renderer || !camera) return;
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+
+                const readoutEl = document.getElementById('orbit-readout');
+
+                function animate() {
+                    requestAnimationFrame(animate);
+
+                    if (!isDragging) {
+                        targetRotY += 0.0035;
+                    }
+                    currentRotX += (targetRotX - currentRotX) * 0.08;
+                    currentRotY += (targetRotY - currentRotY) * 0.08;
+
+                    if (shockwaveEnergy > 0.005) {
+                        shockwaveEnergy *= 0.94;
+                    } else {
+                        shockwaveEnergy = 0;
+                    }
+
+                    const pulseScale = 1 + shockwaveEnergy * 0.25;
+
+                    if (monolith) {
+                        monolith.rotation.x = currentRotX;
+                        monolith.rotation.y = currentRotY;
+                        monolith.scale.setScalar(pulseScale);
+                    }
+                    if (innerCore) {
+                        innerCore.rotation.x -= 0.012;
+                        innerCore.rotation.y -= 0.015;
+                        innerCore.scale.setScalar(1 + shockwaveEnergy * 0.35);
+                    }
+                    if (ring1) {
+                        ring1.rotation.z += 0.006 + shockwaveEnergy * 0.03;
+                        ring1.scale.setScalar(1 + shockwaveEnergy * 0.15);
+                    }
+                    if (ring2) {
+                        ring2.rotation.x -= 0.005 + shockwaveEnergy * 0.025;
+                    }
+                    if (ring3) {
+                        ring3.rotation.y += 0.004;
+                    }
+
+                    satellites.forEach((sat) => {
+                        sat.userData.angle += sat.userData.speed + shockwaveEnergy * 0.02;
+                        const r = sat.userData.radius + shockwaveEnergy * 0.6;
+                        sat.position.x = Math.cos(sat.userData.angle) * r;
+                        sat.position.z = Math.sin(sat.userData.angle) * r;
+                        sat.position.y = sat.userData.yOffset + Math.sin(sat.userData.angle * 2) * 0.35;
+                        sat.rotation.x += 0.02;
+                        sat.rotation.y += 0.02;
+                    });
+
+                    if (particles) {
+                        particles.rotation.y += 0.0008;
+                    }
+
+                    if (readoutEl) {
+                        const deg = Math.round(((currentRotY * 180) / Math.PI) % 360);
+                        readoutEl.textContent = `ROT ${deg}°`;
+                    }
+
+                    renderer.render(scene, camera);
+                }
+
+                animate();
+            } catch (err) {
+                console.warn('Hero 3D initialization skipped:', err);
+            }
+        }
+
+        function initSpatialOrbit() {
+            const canvas = document.getElementById('orbit-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const titleEl = document.getElementById('orbit-skill-title');
+            const catEl = document.getElementById('orbit-skill-category');
+            const descEl = document.getElementById('orbit-skill-desc');
+
+            const nodes = [
+                {
+                    name: 'Full-Stack Dev',
+                    category: 'Top Skill • End-to-End Engineering',
+                    desc: 'Aspiring full-stack developer building web applications, APIs, and database-backed features for academic and internship projects.',
+                    x: 0, y: 1, z: 0,
+                },
+                {
+                    name: 'AI & Vector Search',
+                    category: 'Artificial Intelligence (AI)',
+                    desc: 'Certified in Building AI-Powered Search with MongoDB Vector Search and MongoDB Basics for Students.',
+                    x: 1, y: 0.3, z: 0.4,
+                },
+                {
+                    name: 'Database Admin',
+                    category: 'Database Administration',
+                    desc: 'Focused on database administration, data structuring, and MongoDB workflows for reliable application data.',
+                    x: -0.9, y: 0.4, z: 0.5,
+                },
+                {
+                    name: 'Skillentrix',
+                    category: 'Intern • May–Aug 2026 (Bengaluru)',
+                    desc: '4-month internship experience at Skillentrix Technologies in Bengaluru, Karnataka.',
+                    x: 0.5, y: -0.7, z: 0.8,
+                },
+                {
+                    name: 'SRMIST Chennai',
+                    category: 'B.Tech Computer Engineering • Aug 2024–Present',
+                    desc: 'Computer Science Engineering student at SRM Institute of Science and Technology, Ramapuram.',
+                    x: -0.6, y: -0.6, z: -0.8,
+                },
+                {
+                    name: 'MongoDB Basics',
+                    category: 'MongoDB Basics for Students',
+                    desc: 'Foundational MongoDB document modeling, querying, and database operations.',
+                    x: 0.1, y: -0.95, z: -0.3,
+                },
+            ];
+
+            let rotY = 0.4;
+            let rotX = 0.2;
+            let dragging = false;
+            let lastX = 0, lastY = 0;
+            let projected = [];
+
+            function resizeOrbit() {
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = Math.max(260, Math.floor(rect.width * Math.min(window.devicePixelRatio || 1, 2)));
+                canvas.height = Math.max(240, Math.floor(rect.height * Math.min(window.devicePixelRatio || 1, 2)));
+            }
+            resizeOrbit();
+            window.addEventListener('resize', resizeOrbit);
+
+            canvas.addEventListener('mousedown', (e) => {
+                dragging = true;
+                lastX = e.clientX;
+                lastY = e.clientY;
+            });
+            window.addEventListener('mouseup', () => { dragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!dragging) return;
+                rotY += (e.clientX - lastX) * 0.01;
+                rotX += (e.clientY - lastY) * 0.01;
+                lastX = e.clientX;
+                lastY = e.clientY;
+            });
+
+            canvas.addEventListener('click', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const clickX = (e.clientX - rect.left) * scaleX;
+                const clickY = (e.clientY - rect.top) * scaleY;
+
+                for (const item of projected) {
+                    const dx = clickX - item.sx;
+                    const dy = clickY - item.sy;
+                    if (Math.hypot(dx, dy) <= item.r + 12) {
+                        if (titleEl) titleEl.textContent = item.node.name;
+                        if (catEl) catEl.textContent = item.node.category;
+                        if (descEl) descEl.textContent = item.node.desc;
+                        triggerToast(`Inspected: ${item.node.name}`);
+                        break;
+                    }
+                }
+            });
+
+            function drawOrbit() {
+                requestAnimationFrame(drawOrbit);
+                if (!dragging) rotY += 0.005;
+
+                const w = canvas.width;
+                const h = canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                const radius = Math.min(w, h) * 0.33;
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Subtle guide ring
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(107, 142, 35, 0.25)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                projected = nodes.map((node) => {
+                    const cosY = Math.cos(rotY);
+                    const sinY = Math.sin(rotY);
+                    const x1 = node.x * cosY - node.z * sinY;
+                    const z1 = node.z * cosY + node.x * sinY;
+
+                    const cosX = Math.cos(rotX);
+                    const sinX = Math.sin(rotX);
+                    const y2 = node.y * cosX - z1 * sinX;
+                    const z2 = z1 * cosX + node.y * sinX;
+
+                    const depth = (z2 + 1.5) / 3;
+                    const sx = cx + x1 * radius;
+                    const sy = cy + y2 * radius;
+                    const r = Math.max(12, 16 + depth * 10);
+
+                    return { node, sx, sy, r, z2 };
+                }).sort((a, b) => a.z2 - b.z2);
+
+                projected.forEach((item) => {
+                    ctx.beginPath();
+                    ctx.arc(item.sx, item.sy, item.r, 0, Math.PI * 2);
+                    ctx.fillStyle = item.z2 > 0 ? '#6B8E23' : '#435A14';
+                    ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = '#F5F1E8';
+                    ctx.stroke();
+
+                    ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#F5F1E8';
+                    ctx.fillText(item.node.name, item.sx, item.sy + item.r + 16);
+                });
+            }
+
+            drawOrbit();
+        }
+
+        function initStageLab() {
+            const canvas = document.getElementById('stage-canvas');
+            const explodeBtn = document.getElementById('stage-explode-btn');
+            const resetBtn = document.getElementById('stage-reset-btn');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            try {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / Math.max(1, canvas.clientHeight), 0.1, 100);
+                camera.position.set(0, 1.5, 7);
+
+                const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+                renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+                scene.add(new THREE.AmbientLight(0xF5F1E8, 0.8));
+                const dir = new THREE.DirectionalLight(0x87B031, 1.5);
+                dir.position.set(4, 6, 5);
+                scene.add(dir);
+
+                const group = new THREE.Group();
+                scene.add(group);
+
+                const centerMesh = new THREE.Mesh(
+                    new THREE.DodecahedronGeometry(1.1, 0),
+                    new THREE.MeshStandardMaterial({ color: 0x6B8E23, roughness: 0.3, metalness: 0.5 })
+                );
+                group.add(centerMesh);
+
+                const shellMesh = new THREE.Mesh(
+                    new THREE.IcosahedronGeometry(1.75, 1),
+                    new THREE.MeshBasicMaterial({ color: 0x87B031, wireframe: true, transparent: true, opacity: 0.45 })
+                );
+                group.add(shellMesh);
+
+                let exploded = false;
+                let targetScale = 1;
+                let currentScale = 1;
+
+                explodeBtn?.addEventListener('click', () => {
+                    exploded = !exploded;
+                    targetScale = exploded ? 1.32 : 1.0;
+                    triggerToast(exploded ? '3D Stage Expanded' : '3D Stage Compacted');
+                });
+
+                resetBtn?.addEventListener('click', () => {
+                    exploded = false;
+                    targetScale = 1.0;
+                    group.rotation.set(0, 0, 0);
+                    triggerToast('3D Stage Reset');
+                });
+
+                let dragging = false;
+                let px = 0, py = 0;
+                canvas.addEventListener('mousedown', (e) => { dragging = true; px = e.clientX; py = e.clientY; });
+                window.addEventListener('mouseup', () => { dragging = false; });
+                window.addEventListener('mousemove', (e) => {
+                    if (!dragging) return;
+                    group.rotation.y += (e.clientX - px) * 0.008;
+                    group.rotation.x += (e.clientY - py) * 0.008;
+                    px = e.clientX;
+                    py = e.clientY;
+                });
+
+                window.addEventListener('resize', () => {
+                    if (!canvas.clientWidth || !canvas.clientHeight) return;
+                    camera.aspect = canvas.clientWidth / canvas.clientHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+                });
+
+                function animateStage() {
+                    requestAnimationFrame(animateStage);
+                    if (!dragging) {
+                        group.rotation.y += 0.006;
+                    }
+                    currentScale += (targetScale - currentScale) * 0.08;
+                    shellMesh.scale.setScalar(currentScale);
+                    shellMesh.rotation.y -= 0.008;
+                    renderer.render(scene, camera);
+                }
+                animateStage();
+            } catch (err) {
+                console.warn('Stage lab error:', err);
+            }
+        }
+
+        function initDossierAndStageMode() {
+            const modal = document.getElementById('dossier-modal');
+            const closeBtn = document.getElementById('close-dossier-btn');
+            const badgeEl = document.getElementById('dossier-badge');
+            const titleEl = document.getElementById('dossier-title');
+            const summaryEl = document.getElementById('dossier-summary');
+            const pointsEl = document.getElementById('dossier-points');
+
+            const dossiers = {
+                skillentrix: {
+                    badge: 'INTERNSHIP • MAY–AUGUST 2026',
+                    title: 'Skillentrix Technologies (Bengaluru, Karnataka)',
+                    summary: '4-month internship (May 2026 – August 2026) gaining hands-on engineering exposure alongside B.Tech Computer Engineering studies.',
+                    points: [
+                        'Completed a 4-month internship at Skillentrix Technologies in Bengaluru, Karnataka.',
+                        'Applied full-stack development, database administration, and AI concepts in practical tasks.',
+                        'Balanced internship experience with ongoing Computer Engineering studies at SRMIST Ramapuram.',
+                    ],
+                },
+                'ai-rag': {
+                    badge: 'ARTIFICIAL INTELLIGENCE (AI)',
+                    title: 'MongoDB Vector Search & MongoDB Basics',
+                    summary: 'Certified across MongoDB Vector Search and MongoDB Basics for Students for AI-powered retrieval and data handling.',
+                    points: [
+                        'Earned certification in Building AI-Powered Search with MongoDB Vector Search.',
+                        'Earned certification in MongoDB Basics for Students.',
+                        'Applies AI and vector search concepts to build smarter applications.',
+                    ],
+                },
+                'fullstack-db': {
+                    badge: 'TOP SKILLS',
+                    title: 'Database Administration & Full-Stack Development',
+                    summary: 'Core strengths spanning Database Administration, Artificial Intelligence (AI), and Full-Stack Development.',
+                    points: [
+                        'Database Administration: Organizing, querying, and managing structured and document data.',
+                        'Full-Stack Development: Building responsive web applications and integrated backend services.',
+                        'Artificial Intelligence (AI): Implementing AI-powered search and intelligent features.',
+                    ],
+                },
+                'iot-systems': {
+                    badge: 'EDUCATION • AUG 2024 – PRESENT',
+                    title: 'SRM Institute of Science and Technology, Ramapuram',
+                    summary: 'Bachelor of Technology in Computer Engineering at SRM IST Chennai (August 2024 – Present, 2 years 5 months).',
+                    points: [
+                        'Enrolled at SRM Institute of Science and Technology, Ramapuram, Chennai since August 2024.',
+                        'Pursuing Bachelor of Technology in Computer Engineering (August 2026 cohort).',
+                        'Based in Cannanore (Kannur district), Kerala.',
+                    ],
+                },
+            };
+
+            document.querySelectorAll('.dossier-trigger').forEach((card) => {
+                card.addEventListener('click', () => {
+                    const key = card.getAttribute('data-dossier');
+                    const data = dossiers[key];
+                    if (!data || !modal) return;
+                    if (badgeEl) badgeEl.textContent = data.badge;
+                    if (titleEl) titleEl.textContent = data.title;
+                    if (summaryEl) summaryEl.textContent = data.summary;
+                    if (pointsEl) {
+                        pointsEl.innerHTML = data.points.map((pt) => `<li>${pt}</li>`).join('');
+                    }
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                });
+            });
+
+            closeBtn?.addEventListener('click', () => {
+                modal?.classList.add('hidden');
+                modal?.classList.remove('flex');
+            });
+
+            modal?.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+
+            // 3D Tilt effect
+            document.querySelectorAll('.tilt-card').forEach((card) => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+
+            // Stage-Only Mode
+            const stageBtn = document.getElementById('toggle-stage-btn');
+            const exitStageBtn = document.getElementById('stage-exit-pill');
+
+            function setStageMode(active) {
+                document.body.classList.toggle('stage-only-mode', active);
+                triggerToast(active ? '3D Stage Mode Active' : 'Returned to Full Portfolio');
+            }
+
+            stageBtn?.addEventListener('click', () => setStageMode(true));
+            exitStageBtn?.addEventListener('click', () => setStageMode(false));
+
+            // Copy Contact Details
+            document.getElementById('copy-email-btn')?.addEventListener('click', () => {
+                copyText('n1vedv1729@gmail.com', 'Copied n1vedv1729@gmail.com');
+            });
+            document.getElementById('copy-phone-btn')?.addEventListener('click', () => {
+                copyText('+91 9656391126', 'Copied +91 9656391126');
+            });
+        }
+
+        function copyText(text, successMsg) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                triggerToast(successMsg);
+            } catch (err) {
+                triggerToast(text);
+            }
+        }
+
+        function initFloatingThemeStudio() {
+            const dock = document.getElementById('floating-theme-dock');
+            const pill = document.getElementById('floating-theme-pill');
+            const popover = document.getElementById('theme-studio-popover');
+            const openBtn = document.getElementById('open-theme-studio-btn');
+            const closeBtn = document.getElementById('close-theme-studio-btn');
+            const cycleBtn = document.getElementById('quick-cycle-theme-btn');
+            const badge = document.getElementById('floating-theme-badge');
+            const accentPicker = document.getElementById('custom-accent-picker');
+            const surfacePicker = document.getElementById('custom-surface-picker');
+
+            if (!dock || !pill || !popover) return;
+
+            const presets = [
+                { id: 'cream-olive', label: 'Cream & Olive', dark: false, surface: '#F5F1E8', accent: '#6B8E23', secondary: '#526E19' },
+                { id: 'olive-noir', label: 'Obsidian Olive', dark: true, surface: '#0C1210', accent: '#6B8E23', secondary: '#87B031' },
+                { id: 'botanical-moss', label: 'Moss Cream', dark: false, surface: '#EAEAD8', accent: '#526E19', secondary: '#6B8E23' },
+            ];
+            let presetIndex = 0;
+
+            function applyThemeConfig({ dark, surface, accent, secondary, label }) {
+                if (typeof dark === 'boolean') {
+                    document.documentElement.classList.toggle('dark', dark);
+                }
+                if (surface) {
+                    document.documentElement.style.setProperty('--surface', surface);
+                    document.body.style.backgroundColor = surface;
+                    if (surfacePicker && /^#[0-9A-Fa-f]{6}$/.test(surface)) {
+                        surfacePicker.value = surface;
+                    }
+                }
+                if (accent) {
+                    document.documentElement.style.setProperty('--accent-olive', accent);
+                    document.documentElement.style.setProperty('--accent-olive-bright', accent);
+                    if (badge) {
+                        badge.textContent = label ? label.split(' ')[0] : accent.toUpperCase();
+                    }
+                    if (accentPicker && /^#[0-9A-Fa-f]{6}$/.test(accent)) {
+                        accentPicker.value = accent;
+                    }
+                    document.querySelectorAll('.theme-swatch-ring').forEach((sw) => {
+                        sw.classList.toggle('active-swatch', sw.getAttribute('data-accent')?.toLowerCase() === accent.toLowerCase());
+                    });
+
+                    try {
+                        const parsed = parseInt(accent.replace('#', ''), 16);
+                        if (!Number.isNaN(parsed) && typeof THREE !== 'undefined') {
+                            heroMaterials.forEach((mat) => {
+                                if (mat && mat.color) {
+                                    mat.color.setHex(parsed);
+                                }
+                            });
+                        }
+                    } catch (err) {
+                        // Ignore shader sync errors
+                    }
+                }
+                if (secondary) {
+                    document.documentElement.style.setProperty('--accent-olive-deep', secondary);
+                }
+            }
+
+            function togglePopover(forceState) {
+                const isHidden = popover.classList.contains('hidden');
+                const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+                popover.classList.toggle('hidden', !shouldOpen);
+            }
+
+            openBtn?.addEventListener('click', () => togglePopover());
+            closeBtn?.addEventListener('click', () => togglePopover(false));
+
+            document.addEventListener('click', (e) => {
+                if (!dock.contains(e.target) && !popover.classList.contains('hidden')) {
+                    togglePopover(false);
+                }
+            });
+
+            document.querySelectorAll('.theme-preset-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-theme-preset');
+                    const found = presets.find((p) => p.id === id);
+                    if (!found) return;
+                    presetIndex = presets.indexOf(found);
+                    applyThemeConfig(found);
+                    triggerToast(`Theme: ${found.label}`);
+                });
+            });
+
+            cycleBtn?.addEventListener('click', () => {
+                presetIndex = (presetIndex + 1) % presets.length;
+                const next = presets[presetIndex];
+                applyThemeConfig(next);
+                triggerToast(`Theme: ${next.label}`);
+            });
+
+            // 3D Tilt & Liquid Caustic Specular Highlight
+            document.querySelectorAll('.tilt-card, .liquid-glass').forEach((card) => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const px = ((e.clientX - rect.left) / rect.width) * 100;
+                    const py = ((e.clientY - rect.top) / rect.height) * 100;
+                    card.style.setProperty('--gx', `${px.toFixed(1)}%`);
+                    card.style.setProperty('--gy', `${py.toFixed(1)}%`);
+
+                    if (card.classList.contains('tilt-card')) {
+                        const x = (e.clientX - rect.left) / rect.width - 0.5;
+                        const y = (e.clientY - rect.top) / rect.height - 0.5;
+                        card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+                    }
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.setProperty('--gx', '25%');
+                    card.style.setProperty('--gy', '15%');
+                    if (card.classList.contains('tilt-card')) {
+                        card.style.transform = '';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.theme-swatch-ring').forEach((sw) => {
+                sw.addEventListener('click', () => {
+                    const hex = sw.getAttribute('data-accent');
+                    if (hex) {
+                        applyThemeConfig({ accent: hex, secondary: hex, label: hex });
+                        triggerToast(`Accent: ${hex}`);
+                    }
+                });
+            });
+
+            document.querySelectorAll('[data-surface]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const surf = btn.getAttribute('data-surface');
+                    const isDark = btn.getAttribute('data-dark') === 'true';
+                    applyThemeConfig({ surface: surf, dark: isDark });
+                    triggerToast(`Surface: ${isDark ? 'Obsidian Black' : 'Warm Cream'}`);
+                });
+            });
+
+            accentPicker?.addEventListener('input', (e) => {
+                const val = e.target.value;
+                applyThemeConfig({ accent: val, secondary: val, label: val.toUpperCase() });
+            });
+
+            surfacePicker?.addEventListener('input', (e) => {
+                const val = e.target.value;
+                const r = parseInt(val.slice(1, 3), 16);
+                const g = parseInt(val.slice(3, 5), 16);
+                const b = parseInt(val.slice(5, 7), 16);
+                const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                applyThemeConfig({ surface: val, dark: luminance < 0.45 });
+            });
+
+            pill.addEventListener('mousemove', (e) => {
+                const rect = pill.getBoundingClientRect();
+                const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+                const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.14;
+                pill.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            });
+
+            pill.addEventListener('mouseleave', () => {
+                pill.style.transform = '';
+            });
+        }
+
+        window.onload = function () {
+            startLiveClock();
+            initCursorGlow();
+            initHeroSculpture();
+            initDossierAndStageMode();
+            initFloatingThemeStudio();
+        };
+    </script>
+</body>
+</html>
